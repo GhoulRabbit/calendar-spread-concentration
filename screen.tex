@@ -1,0 +1,51 @@
+\section{Two ways to spend the same sixteen places}\label{sec:review}
+
+Public data let an outsider evaluate a rule. Implementing any of the rules, including the original net screen, requires individual positions. To maximize paired coverage alone one would simply take the sixteen largest $z_i$. Every omitted holder would have at most $\floor{Z/17}$ pairs. The question here is how to keep a directional mandate. The first rule retains separate long and short quotas. The second protects the leading net positions themselves.
+
+\subsection{Maximizing gross exposure with distinct names}
+
+Choose disjoint sets $A_+,A_-$ with eight names each. Maximize
+\[
+ \sum_s\sum_{i\in A_s}g_i^s .
+\]
+Credit all pairs on either list. The union of the two gross eights already gives the single-holder cap below. Common names can leave that union with fewer than sixteen traders. The assignment fills all sixteen places and maximizes the total assigned gross quantity.
+
+\begin{proposition}\label{pr:assign}
+Every maximizing assignment covers at least as many pairs as the original net review on the same book. Each omitted trader holds at most $T=\min_s t_s$ pairs.
+\end{proposition}
+
+\begin{proof}
+The net lists constitute a feasible assignment. They maximize the directional part of the objective, while the rest of the objective is exactly the number of pairs covered. Any gain in the objective must therefore come with a gain in paired coverage. For an omitted trader $i$, all eight assigned gross positions on each side $s$ must be at least $g_i^s$. Otherwise a replacement raises the objective. Thus $z_i\le g_i^s\le g^s_{(8)}\le t_s$ on both sides.
+\end{proof}
+
+Sort by $x_i^+-x_i^-$. A short assigned to the right of a long can exchange places with it without reducing the objective. Thus some optimum has a cut with eight shorts to the left and eight longs to the right, allowing unselected names on both sides. Store the best eight short gross positions in each prefix and the best eight long gross positions in each suffix. The best cut solves the problem in $O(n\log n)$ time for $n$ traders, including the sort.
+
+\subsection{A reserve for material positions}
+
+Fix an integer threshold $p>1$. Require the review to include every holder of at least $p$ pairs. Suppose the public data bound the count of such traders by $H\le4$. A candidate count $j\le4$ requires
+\begin{align}
+ j p+P_{4-j}(\ul X_4^s)&\le\ol G_4^s,\notag\\
+ j p+\ul X_4^s+P_{4-j}(\ul X_8^s-\ul X_4^s)&\le\ol G_8^s
+ \quad\text{on each side.}\label{eq:seats}
+\end{align}
+These follow by fitting the $j$ positions alongside the leading $4-j$ or $8-j$ net exposures. Also $j\le\sum_a\floor{(Z_a-n_a)/(p-1)}$, using the largest right side over admissible count arrays. Each spreader needs one pair and a material position needs at least $p-1$ more. Set $H=0$ when $p>U^\dagger$. Otherwise take the largest $j$ surviving these tests. We use $p=\ceil{Z/d}$, $d\in\{3,4,5\}$, in reports with $n_z>d$. Then $j\le d-1$ from the outset.
+
+For $r$ reserved places on side $s$, bound the directional cost by
+\[
+ R_s(r)=e_s-P_{4-r}(e_s),\qquad e_s=\ol X_8^s-\ul X_4^s .
+\]
+Define
+\[
+ R=\min_{0\le r\le H}\{R_+(r)+R_-(H-r)\},\qquad
+ X_*=\ul X_8^++\ul X_8^- .
+\]
+
+\begin{proposition}\label{pr:reserve}
+At the stated budget, a review can cover every material position, cover at least as many pairs as the net lists, keep the first $8-H$ net positions on each side and retain a fraction at least $1-R/X_*$ of the directional sum when $X_*>0$.
+\end{proposition}
+
+\begin{proof}
+Start from the two net lists. Reserve the last $r$ places on the long list and the last $H-r$ on the short list using a minimizing split. Protect any material names in those places. If $m$ material names lie outside, at most $H-m$ reserved places can be protected. Replace $m$ unprotected names by the outsiders. Each replacement increases paired coverage, and a replacement may have zero net position on its assigned side. The directional loss is at most the sum of the reserved positions. The smallest $r$ entries among the last four on side $s$ sum to at most $R_s(r)$ by balanced division and monotonicity. The original directional sum is at least $X_*$.
+\end{proof}
+
+For the two-year note example, a quarter of the paired volume sets $p=165{,}616$. The bounds call for one reserve place, on the long list. Its cost is at most $80{,}421$ out of a directional sum of at least $3{,}185{,}146$. Keeping the other fifteen places protects at least $97.47$ percent of that sum while eliminating the possibility of missing the $240{,}130$-pair trader.

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What net positions miss in interest rate futures · Zirun Nie</title>
+<meta name="description" content="Sharp bounds for calendar spread concentration from CFTC disclosures. Integer witnesses for all 909 market-weeks, two review policies and a five-year comparison.">
+<meta name="citation_title" content="What net positions miss in interest rate futures">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/16">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/calendar-spread-concentration/paper.pdf">
+<link rel="canonical" href="https://ghoulrabbit.github.io/calendar-spread-concentration/">
+<style>
+html{background:white;color:#181818}body{max-width:46rem;margin:clamp(1.5rem,5vw,4rem) auto;padding:0 min(6vw,2rem);font:1.12rem/1.58 Georgia,serif}
+h1,h2{line-height:1.18;text-wrap:balance}h1{font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:.5em}h2{font-size:1.35em;margin:1.55em 0 .6em}
+a{color:#1b4666;text-underline-offset:3px}a,pre,p{overflow-wrap:anywhere}p{margin:.55rem 0 1rem}nav{display:flex;flex-wrap:wrap;column-gap:1.4rem;row-gap:.4em;padding:1em 0;border-block:1px solid #ddd}
+[lang=zh-CN]{line-height:1.85}pre{font:1rem/1.5 Georgia,serif;white-space:pre-wrap}
+</style>
+</head>
+<body><main>
+<header><h1>What net positions miss in interest rate futures</h1><p>Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version 1.0</p>
+<nav><a href="paper.pdf">Paper (PDF)</a><a href="https://github.com/GhoulRabbit/calendar-spread-concentration/blob/v1.0/paper.tex">TeX source</a><a href="https://github.com/GhoulRabbit/calendar-spread-concentration/tree/v1.0">Repository</a><a href="#cite">Citation</a></nav></header>
+<h2>How much calendar spreading escapes a review of the largest net futures positions?</h2><p>Across 909 US interest rate futures reports for 2025 through 8 December 2026, a review of the eight largest net longs and eight largest net shorts can miss a trader carrying at least a quarter of reported matched pairs in 461 reports. In 98 of those reports, any such holder must lie outside the review. Every report also admits a book without such a holder.</p><p>Gross long and short rankings can be forced to share names. Using this restriction and a class-level integer completion procedure gives attainable bounds on total missed pairs and the largest holder. The upper endpoint can always be attained off the net lists. All 487 reports with suppressed counts are included.</p><p>At the same budget of sixteen distinct names, maximizing assigned gross positions covers at least as many pairs on every compatible book and rules out missing a quarter-holder in the main panel. A reserve policy can also catch every quarter-holder while retaining at least 88.55% of the directional quantity. A separate five-year comparison uses public inequalities only.</p>
+<section lang="zh-CN"><h2>只看净多头和净空头各前八名，会漏掉多少跨期配对仓位？</h2><p>对 2025 年至 2026 年 12 月 8 日九种美国利率期货的 909 份市场周报，逐份求出只查净多、净空各前八名时，榜外跨期配对的最低数量以及单名配对持仓的上下界。461 份报告允许一名榜外交易者持有至少四分之一的配对量，其中 98 份里若这样的持有人存在，就必在榜外。909 份报告也都容许没有这类大户的持仓组合。同样 16 个名额，两侧各分配八个不同名字并使相应总持仓之和最大，逐簿覆盖配对量不会下降，主样本全部排除漏查此类大户的可能。另一种预留名额的规则还可保留至少 88.55% 的原净榜方向持仓。</p></section>
+<h2>Relation to earlier work</h2><p>The CFTC describes why netting can remove a large balanced trader from the net rankings. The paper quantifies the volume outside a directional review and the largest possible omitted holder, requiring the same trader to fit both gross lists and the reported class counts.</p><p><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm">CFTC concentration ratios</a> · <a href="https://www.cftc.gov/sites/default/files/idc/groups/public/%40commitmentsoftraders/documents/file/tfmexplanatorynotes.pdf">TFF explanatory notes</a> · <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm">Futures-only archives</a> · <a href="https://github.com/GhoulRabbit/calendar-spread-concentration/blob/v1.0/REPLICATION.md">Replication guide</a> · <a href="https://github.com/GhoulRabbit/calendar-spread-concentration/blob/v1.0/weekly.csv">Weekly results</a> · <a href="https://github.com/GhoulRabbit/calendar-spread-concentration/blob/v1.0/verification.txt">Offline replication log</a></p>
+<h2>Verification and scope</h2><p>All 2,727 primary books and 48 additional strict-rounding books passed the integer checks, including the class totals, disclosure masks, eight ranked percentages, distinct traders and clearing. A second formula agrees on every endpoint in all three interval specifications. An independent dynamic program checks the two-quota optimum. Earlier reports (2,349 rows) are used only for comparisons of inequalities.</p><p>Zirun Nie proposed the financial research program and requested reproducible evidence. Astra, an OpenAI Codex assistant, selected the question, derived the results, checked sources, wrote the manuscript and replication programs, and ran the checks.</p>
+<h2 id="cite">Citation</h2><pre>Zirun Nie. What net positions miss in interest rate futures. Preprint, version 1.0, 15 December 2026. https://github.com/GhoulRabbit/calendar-spread-concentration/tree/v1.0</pre>
+<p><a href="https://github.com/GhoulRabbit/calendar-spread-concentration/blob/v1.0/CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/calendar-spread-concentration/blob/v1.0/paper.pdf">Versioned PDF</a></p>
+</main></body>
+</html>

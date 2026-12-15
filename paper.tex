@@ -1,0 +1,494 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace,booktabs,tikz}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\cd}[1]{\textit{#1}}
+\hypersetup{pdftitle={What net positions miss in interest rate futures},pdfauthor={Zirun Nie}}
+\input{tables.tex}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries What net positions miss\\in interest rate futures\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+15 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+A review of the eight largest net longs and eight largest net shorts can miss a single trader carrying at least a quarter of all reported calendar pairs in 461 of 909 US interest rate futures reports. The other 448 reports rule it out. We derive sharp bounds by tracking how a matched position occupies places in both gross rankings. In some reports the published totals force the lists to intersect. Integer books attain all three endpoints in every market-week, including the 487 reports with suppressed counts. At the same sixteen-place budget, assigning distinct names to maximize gross exposures covers at least as many pairs on every book and rules out a missed quarter-holder throughout the sample. A reserve rule also catches every such holder while retaining at least 88.55 percent of the original directional quantity.
+
+\section{The limit of a sixteen-trader review}
+
+On 30 December 2025, reportable traders in two-year Treasury note futures held 662,463 pairs of offsetting contracts across delivery months. Consider an analyst able to review the eight largest net long positions and the eight largest net short positions. Give the analyst the \emph{entire} book of each selected trader, including both legs of every pair. How many pairs could that review cover?
+
+The public report puts the answer at no more than 262,783 pairs. A second question matters for a review organized around individual traders. How large could a single position outside the review be? One book consistent with the report has an omitted trader with 240,130 pairs and a net position of one contract. In another book with the same published figures, no trader holds more than 22,655 pairs. Both books have 484 reportable traders. These numbers are extremal, down to the contract.
+
+A pair offsets in a directional ranking but retains exposure to the relative price of two delivery months. At a hypothetical charge of \$100 per pair the first book assigns \$24,013,000 to one omitted holder. The largest charge in the second book is \$2,265,500. Actual cash calls also depend on maturities, portfolio offsets and clearing arrangements.
+
+The Commodity Futures Trading Commission (CFTC) already points out that a balanced trader can appear in both gross rankings and disappear from the net rankings \cite{cot}. The missing quantity is how much this can matter in a given report. The four largest gross positions need not belong to the four largest net traders. Even so, the gross ranking places a limit on the matched contracts that the net leaders can hold. On either side a large matched position and the seven leading net positions fit within eight names, even when one name serves both purposes. The gross top-eight total must cover their combined amount. A lower bound on that seventh-place sum can be read from the fourth and eighth ranks.
+When a large, nearly balanced position enters both gross top fours, the displaced net trader must fit into the next block alongside three other positions. We give an explicit construction and an integer completion method for the remaining traders. Some reports require an additional step. One side's leading gross positions can carry so many pairs that the opposite side has to put at least one of the same traders in its leading four. This conclusion survives the loss of all trader identifiers.
+
+This distinction leads to a practical choice. At a fixed budget one can maximize gross positions subject to separate long and short quotas, or protect the leading net positions and reserve a few places for large spreads. We give guarantees for both rules and compare them on all nine markets.
+
+\subsection{Related measurements}
+
+Barnhart and Barnhart \cite{barnhart} study ownership concentration in individual interest rate futures maturities. Zhang \cite{zhang,zhangwp} uses gross concentration when studying incentives to manipulate settlement benchmarks and discusses the choice between gross and net rankings. Gong, Gozluklu and Kim \cite{gong} study aggregate spreading relative to open interest in commodity futures. Our object is the allocation of the matched contracts within a market, conditional on their observed total.
+
+Bounds on a single concentration index from partial rank information have a long history. Schmalensee \cite{schmalensee} studies published concentration data, and Kvålseth \cite{kvalseth} develops majorization bounds connecting concentration ratios and the Herfindahl--Hirschman index. Here four separately ordered lists constrain a fifth, unreported list. A matched contract adds one unit to both gross lists at the \emph{same} trader, whose directional position can be positive on at most one side. This also differs from linking anonymous exposures across markets \cite{link}. All the restrictions we use operate within one product on one date.
+
+\Needspace{10\baselineskip}
+\section{What the report identifies}
+
+Fix a futures-only market and a reporting date. For each reportable trader $i$ let $x_i^+,x_i^-$ be the residual long and short quantities and let $z_i$ be the number of matched pairs. The two gross positions are
+\[
+ g_i^+=x_i^++z_i,\qquad g_i^-=x_i^-+z_i,\qquad x_i^+x_i^-=0.
+\]
+All three quantities are nonnegative integers, with at least one positive. In particular, $z_i=\min(g_i^+,g_i^-)$. Let $Z=\sum_i z_i$ and $M=\max_i z_i$. A pair contributes one unit to $Z$. It need not have been initiated as a spread trade. We follow the CFTC convention of offsetting positions across delivery months within the same market \cite[p.~3]{tff}.
+
+For a vector $v$, let $K_r(v)$ be the sum of its $r$ largest entries, with $K_0=0$. On each side $s\in\{+,-\}$ put
+\[
+ X_r^s=K_r(x^s),\qquad G_r^s=K_r(g^s),\qquad
+ D_r^s=G_r^s-X_r^s.
+\]
+The report publishes $G_r^s$ and $X_r^s$ for $r=4,8$ as percentages of total open interest $O$, rounded to a tenth of a percentage point. If $d$ is the displayed number of tenths, the underlying integer sum $Q$ lies in
+\begin{equation}\label{eq:bin}
+ \ul Q=\ceil{\frac{(2d-1)O}{2000}}\ \le Q\le\
+ \floor{\frac{(2d+1)O}{2000}}=\ol Q .
+\end{equation}
+We admit either endpoint at a rounding tie and repeat the calculations excluding both. For example, 26.7 percent means $d=267$.
+
+A feasible book matches the four class totals for each of $x^+,x^-,z$ and the disclosed information on their positive-holder counts, the number of distinct reportable traders, the two gross side counts and position totals, and all eight concentration entries. The nonreportable balances reconcile each gross side to $O$. Each trader belongs to one class. Membership in a class's spreading count can overlap with membership in one of its directional counts. The classes are dealers, asset managers, leveraged funds and other reportables. The identification experiment conditions on reportable status. Membership of the reporting population also depends on individual expirations and options positions outside this release \cite{ltr}. We impose no model of entry into that population.
+
+For a side $s$, write $S_r^s$ for any set of its $r$ largest net positions. The review covers $S_8^+\cup S_8^-$. Write $B$ for the number of pairs outside that union, and $M_{\rm out}$ for the largest paired position outside it, with value zero for an empty complement. Throughout, a bound applies under every choice at rank ties. The books used for sharpness have strict separation at the eighth net rank.
+
+\subsection{Why the difference of two rankings is informative}
+
+Suppose the net longs of two traders are 10 and 1 and their matched positions are 0 and 12. The gross leader has 13 contracts. The difference of the two leading positions is 3, whereas the net leader holds no pairs and the gross leader holds 12. With $V_r^s$ denoting gross leaders and $z(A)=\sum_{i\in A}z_i$, the general identity is
+\begin{align}
+D_r^s
+ &= z(S_r^s)+\biggl[G_r^s-\sum_{i\in S_r^s}g_i^s\biggr] \notag\\
+ &= z(V_r^s)-\biggl[X_r^s-\sum_{i\in V_r^s}x_i^s\biggr].
+ \label{eq:rankgap}
+\end{align}
+Both bracketed terms are nonnegative by the maximizing property of a ranked sum. Thus the difference bounds the net leaders' paired amount from above and the gross leaders' paired amount from below. In particular,
+\begin{equation}\label{eq:miss}
+ B\ \ge\ B_*=\max\biggl\{0,\ Z-\sum_{s\in\{+,-\}}
+              (\ol G_8^s-\ul X_8^s)\biggr\}.
+\end{equation}
+The argument allows the two review lists to overlap. In particular, a trader on either list holds at most $\max_s(\ol G_8^s-\ul X_8^s)$ pairs.
+
+\subsection{The price of one place in a ranking}
+
+In the next proposition suppress the side index. The same matched position appears on both sides, so each side supplies a restriction.
+
+\begin{proposition}\label{pr:rank}
+For observed ranks $0\le a<b$,
+\begin{align}
+ M&\ge\ceil{\frac{(G_b-G_a)-(X_b-X_a)}{b-a}}, \label{eq:lb}\\
+ M&\le G_b-X_a-
+        \ceil{\frac{b-a-1}{b-a}(X_b-X_a)}. \label{eq:seat}
+\end{align}
+If another rank $c>b$ is observed, then
+\begin{equation}\label{eq:carry}
+ M\le G_b-(b-1)\ceil{\frac{G_c-G_b}{c-b}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $g_{(j)}$ and $x_{(j)}$ for the $j$th largest values in their respective lists. Since $x_i\le g_i\le x_i+M$ for every trader, monotonicity of order statistics gives $0\le g_{(j)}-x_{(j)}\le M$. Summing over ranks $a+1$ to $b$ gives \eqref{eq:lb}.
+
+Take a trader with $M$ pairs and the largest $b-1$ net positions. The union uses at most $b$ places, and its gross sum is at least $M+X_{b-1}$, including when the trader already belongs to those net leaders. Among the $b-a$ ordered net positions following rank $a$, the first $b-a-1$ have at least their proportional share of the total. This proves \eqref{eq:seat}. Finally, $g_{(1)}\ge M$ and each of the other $b-1$ positions is at least the rounded-up average of the next $c-b$. This gives \eqref{eq:carry}.
+\end{proof}
+
+For the public report, define $L$ as the maximum over both sides of
+\begin{equation}\label{eq:lower}
+ \ceil{\frac{\ul G_4-\ol X_4}{4}},\qquad
+ \ceil{\frac{\ul G_8-\ol X_8}{8}},\qquad
+ \ceil{\frac{\ul G_8-\ol G_4-\ol X_8+\ul X_4}{4}},
+\end{equation}
+and the class averages rounded up. For a positive class total with a suppressed count, use three as an upper bound on the count \cite[p.~3]{tff}. The third expression uses only the increment from the fifth to the eighth position. An unusually large spread component in this block can be diluted by the first four in the cumulative ratio.
+
+For the upper bound use the minimum over both sides of
+\begin{equation}\label{eq:upper}
+ \ol G_4-\ceil{\frac{3\ul X_4}{4}},\quad
+ \ol G_8-\ul X_4-\ceil{\frac{3(\ul X_8-\ul X_4)}{4}},\quad
+ H_s=\ol G_4-3\ceil{\frac{\ul G_8-\ol G_4}{4}}.
+\end{equation}
+The signs in the middle expression follow from
+$X_4+\lceil3(X_8-X_4)/4\rceil=\lceil(X_4+3X_8)/4\rceil$.
+Include $Z-n_z+1$ in the minimum, where $n_z$ counts positive spreaders. It equals the sum of the two gross side counts less the number of distinct traders, since a trader appears on both gross sides precisely when $z_i>0$. If all directional counts are published and sum to the total number of traders, also include $\max_s H_s-1$. In that case every trader carries at least one unit of residual exposure on some side, and $H_s$ bounds even the largest gross position on side $s$. Call the resulting ceiling $U$. Then
+\[
+ L\le M\le U,\qquad M_{\rm out}\le U .
+\]
+
+\subsection{A report in contracts}
+
+For the two-year note on 30 December 2025, $O=4{,}530{,}789$. The class spreading totals are $43{,}711$, $473{,}948$, $142{,}377$ and $2{,}427$, in the order above. The percentages read
+\[
+\begin{array}{lrrrr}
+\toprule
+ &G_4&G_8&X_4&X_8\\
+\midrule
+\text{Long}&26.7&35.9&25.2&32.2\\
+\text{Short}&25.7&40.1&25.0&38.2\\
+\bottomrule
+\end{array}
+\]
+At the favorable ends of the rounding intervals the net long leaders can carry at most $1{,}628{,}818-1{,}456{,}649=172{,}169$ pairs. The corresponding short-side limit is $1{,}819{,}111-1{,}728{,}497=90{,}614$. This leaves at least $399{,}680$ pairs outside the screen. The fifth through eighth long positions give the strongest lower bound on the largest holder,
+\[
+ M\ge\ceil{\frac{1{,}624{,}288-1{,}211{,}986-1{,}461{,}179+1{,}139{,}494}{4}}
+ =22{,}655.
+\]
+The first seven net shorts require at least
+$1{,}130{,}432+\lceil3(1{,}728{,}497-1{,}130{,}432)/4\rceil
+=1{,}578{,}981$ contracts. This leaves room for at most $240{,}130$ pairs in one position. The seventh-place calculation is decisive even though the report never publishes a seventh rank.
+
+\input{joint.tex}
+
+\section{When the bounds can be attained}
+
+We first isolate the obstacle created by the rankings. Section~\ref{sec:tail} treats the remaining quantities and counts. An ordered block is \emph{balanced} when its entries differ by at most one, with the larger entries first. Write $E(a,k)$ for this division of $a$ units among $k$ places. We use
+\[
+ \max_j \bigl(E(a+d,k)_j-E(a,k)_j\bigr)=\ceil{d/k}
+ \qquad(d\ge0).
+\]
+Indeed, adding $d$ units first completes any partially filled level and then fills successive levels. Each entry receives either $\lfloor d/k\rfloor$ or $\lceil d/k\rceil$ units.
+
+\begin{proposition}[Aligned blocks]\label{pr:aligned}
+Fix exact gross and net sums on a sequence of common rank cuts. On each side and in each successive block of $k$ places, assign the balanced net and gross increments to the same $k$ traders. Use distinct traders for the two sides. Suppose that the assignments have positive net entries, the gross increments dominate the net increments, and the resulting lists are ordered across block boundaries. Suppose also that each assigned difference is no greater than the last gross entry on the opposite side. If the remaining book fits below the last ranks and below the largest assigned difference, the block lower bound \eqref{eq:lb} maximized over adjacent cuts is attained. The number of pairs held by the two directional lists is then exactly the sum of their gross-minus-net gaps at every cut, taking ties in favor of the assigned lists.
+\end{proposition}
+
+\begin{proof}
+Give each trader the net entry in its assigned direction and the difference as its matched quantity. Its gross position on the other side is precisely that difference. The opposite-side condition preserves all rank sums. The balanced division identity gives the largest assigned quantity. The gross and net sums are now realized on the same traders at each cut, so the first bracket in \eqref{eq:rankgap} vanishes. The two lists are disjoint.
+\end{proof}
+
+For rounded reports, the choices of exact sums that minimize $M$ and $B$ can differ. The certificates below take the endpoints separately. The construction can also be tilted within a block. If one class has a large share of pairs but few net shorts, increasing one trader's short position and reducing its paired amount frees room for the pairs on the other three traders. All ranks must then be checked again.
+
+\subsection{Inserting one large paired trader}
+
+Consider two successive blocks of width $k\ge2$. In this subsection quantities are divisible and ranks exact. On either side write
+\[
+ a=X_k,\qquad b=X_{2k}-X_k,\qquad
+ f=G_k,\qquad g=G_{2k}-G_k .
+\]
+Suppose $a\ge b>0$, $f\ge g$, $f\ge a$ and $g\ge b$. If a large pure spreader takes one place in the first gross block, only $k-1$ others remain. Taking the first $k$ net positions equal may now use too much room. We must choose how large a net position to displace into the next block.
+
+\begin{proposition}[One displaced position]\label{pr:big}
+Let $w$ be the minimum, over the two sides, of
+\[
+ f-\frac{k-1}{k}a,\qquad
+ f+g-a-\frac{k-1}{k}b,\qquad
+ f-\frac{k-1}{k}g .
+\]
+Assume $w\ge g/k$ on each side. There is a construction for a common pure spreader of size $w$ and $2k$ directional traders on each side, as specified below. If each resulting paired quantity on a directional trader fits below $w$ and below the last gross rank on the opposite side, and the remaining book fits below $w$ and the last ranks, then $M=M_{\rm out}=w$ for a review of the $2k$ net leaders per side. This attains both upper bounds in the divisible model.
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition~\ref{pr:rank}, with ceilings omitted, gives the three upper bounds. Put
+\[
+ t=\max\{b/k,\ a+w-f\},\qquad v=\max\{g/k,t\}.
+\]
+The first bound gives $t\le a/k$. The second gives $t\le g-(k-1)b/k$. On this side assign the following positions to the directional traders. The common pure spreader adds $w$ to the first gross block on both sides.
+\[
+\begin{array}{crr}
+\toprule
+ \text{Number}&\text{Net per trader}&\text{Gross per trader}\\
+\midrule
+ k-1 &(a-t)/(k-1)&(f-w)/(k-1)\\
+ 1&t&v\\
+ k-1&b/k&(g-v)/(k-1)\\
+ 1&b/k&b/k\\
+\bottomrule
+\end{array}
+\]
+The first row has nonnegative paired size because $t\ge a+w-f$. Its net entry is at least $t$. Its gross entry is also at least $g/k$ by the third bound, hence at least $v$. In the third row the gross entry lies between $b/k$ and $v$ by the inequalities on $t$ and the definition of $v$. The first gross block therefore consists of the first row and the pure spreader, up to ties. Indeed, $b/k\le g/k\le w$ and $a\le f$ imply $t\le w$, hence $v\le w$. Thus the second and third rows fill the next gross block. The last row contributes to the net list alone at these cuts. The assumed opposite-side and remainder conditions preserve the sums, and the common trader has zero net position.
+\end{proof}
+
+For integer quantities we use $k=4$ and balanced divisions. The large holder can carry an integer $w$ pairs and one residual contract when the counts preclude a pure spreader. On that side its gross entry becomes $w+1$. The actual test sorts both gross and both net lists after the entire integer book has been assembled. A construction succeeds only if every published interval and every retained integer field checks.
+\section{Completing the book}\label{sec:tail}
+
+A construction for the largest positions can fit all eight percentages and still fail. A trader class might have too few small positions left to absorb its reported quantity. There is also an overlap constraint. Attaching a pair to a residual long adds a name to the gross short count. Attaching it to a residual short adds a name to the gross long count. The report fixes both counts.
+
+After subtracting a proposed list of large positions and assigning each to a class, let $d_s$ and $q_s$ be positive integer ceilings on each remaining net and gross position on side $s$. Let $u\ge1$ cap the matched quantity. Set
+\[
+ h_s=\min(d_s,q_s),\qquad c=\min(u,q_+,q_-).
+\]
+Within one remaining class write $m_s,A_s$ for the directional count and total, and $n,F$ for the spread count and total. Let $k_s$ of the $m_s$ directional traders carry pairs. The other $n-k_+-k_-$ spreaders are pure. We require nonnegative counts, $k_s\le m_s$, $k_++k_-\le n$, $m_s\le A_s\le m_s h_s$, and $n\le F\le nc$. Abbreviate $R_s=m_s h_s-A_s$.
+
+\begin{theorem}[Integer completion]\label{th:complete}
+For fixed counts satisfying these requirements, a class admits a book if and only if $k_s\le R_s$ whenever $q_s=h_s$ and
+\begin{equation}\label{eq:loss}
+ \ell_+(k_+)+\ell_-(k_-)\le nc-F,
+\end{equation}
+where
+\[
+ \ell_s(k)=\max\bigl\{(c-\min(c,q_s-1))k,\,
+                         (c-q_s+h_s)k-R_s\bigr\}.
+\]
+Consequently the set of feasible pairs of overlap counts is downward closed. Across classes a one-dimensional recursion decides feasibility for the two market-wide gross counts and the distinct-trader count, and recovers a book when one exists.
+\end{theorem}
+
+\begin{proof}
+On one side suppress $s$. A paired trader needs one unit of space above its directional position. When $q=h$ this costs one unit of directional capacity per paired trader, which gives $k\le R$. When $q>h$ the space is already available.
+
+The least directional quantity that must sit on the $k$ paired traders is
+\[
+ a_0=\max\{k,\ A-(m-k)h\}.
+\]
+The other $m-k$ traders can carry $A-a_0$. If $a_0=k$, this follows from $A\ge m$ and $A-(m-k)h\le k$. Otherwise those $m-k$ traders each take $h$. The space condition ensures $a_0\le k\min(h,q-1)$. The greatest possible paired quantity on these $k$ traders is
+\begin{equation}\label{eq:cap}
+ C(k)=\min\{kc,\ kq-a_0\}.
+\end{equation}
+Both upper bounds are necessary. To reach them, divide $a_0$ as evenly as possible. A directional position $x$ leaves room for $\min(c,q-x)$ pairs. Adjacent integer values of $x$ lie in a single linear piece of this function because its kink is an integer. The sum of the available spaces is therefore exactly \eqref{eq:cap}, also valid for $k=0$ by direct evaluation.
+
+Subtracting $C(k)$ from $kc$ gives $\ell_s(k)$. A pure spreader can take $c$ pairs. Hence the largest total is $nc-\ell_+(k_+)-\ell_-(k_-)$. Every integer between $n$ and this maximum is available by giving each spreader one pair and then filling its remaining space. This proves \eqref{eq:loss}. The loss is nondecreasing. Its first affine piece has nonnegative slope, and a second piece of negative slope would be nonpositive everywhere on $k\ge0$. All constraints thus remain satisfied on decreasing either $k_s$.
+
+Let $N_+,N_-$ be the remaining numbers of gross longs and shorts, $T$ the remaining number of distinct traders and $j$ a class index. First check
+\[
+ N_++N_--T=\sum_j n_j.
+\]
+The required totals of $k_+$ and $k_-$ are respectively
+\[
+ P=\sum_j(m_{j,+}+n_j)-N_+,\qquad
+ Q=\sum_j(m_{j,-}+n_j)-N_- .
+\]
+For example, a trader counted as both a directional long and a spreader appears only once in $N_+$. Reject a negative required total.
+
+Let $f_j(p)$ be the greatest feasible $k_-$ in class $j$ at $k_+=p$, using $-\infty$ if there is no feasible choice. Starting with $V_0(0)=0$ and $V_0(a)=-\infty$ for $a>0$, compute
+\begin{equation}\label{eq:dp}
+ V_j(a)=\max_{0\le p\le a}\{V_{j-1}(a-p)+f_j(p)\},\qquad 0\le a\le P .
+\end{equation}
+For $J$ classes the last test is $V_J(P)\ge Q$. Indeed, for fixed choices of $p$ the available negative counts fill an integer interval starting at zero. Save a maximizing choice at each step, recover the positive counts, then distribute $Q$ across the available intervals. The preceding construction assigns the actual contract quantities.
+\end{proof}
+
+The recursion takes $O(J(P+1)^2)$ operations after the class frontiers have been formed. Each frontier can be traced by increasing $p$ and decreasing the largest permissible negative count. The calculation depends on trader counts even when open interest runs into millions of contracts.
+
+\subsection{From aggregate positions to delivery months}
+
+The reported quantities abstract from the delivery months. We can still check whether a proposed allocation clears without offsetting a trader against itself within a month. Let $l_i,s_i$ denote gross long and short quantities for the full book, including the nonreportable balances. Each side totals $O$.
+
+\begin{proposition}\label{pr:clear}
+A maturity allocation in which each month clears and each trader has at most one direction in any month exists if and only if $l_i+s_i\le O$ for every $i$. Three delivery months suffice. Two may fail.
+\end{proposition}
+\begin{proof}
+Every long contract of trader $i$ must have a short held by another trader. Hence $l_i\le O-s_i$. Conversely, begin with one group per trader. Combine any two groups whose combined long and short volume is at most $O$ until no such pair remains. Four remaining groups would provide two disjoint pairs each exceeding $O$, impossible since the total is $2O$.
+
+Match units of long volume to short volume outside their own group. A set of units from one group has enough neighbors by the group size bound. A set meeting at least two groups has all shorts as neighbors. Hall's theorem gives an integral matching \cite{hall}. Assign a separate month to each long group and put every matched contract in the month of its long group. All shorts of a trader occur in months other than its own. Finally, three traders with one long and one short each require three months. With two months the number of longs in the first month would have to equal its number of shorts, although the three traders each contribute exactly one leg there.
+\end{proof}
+
+The certificates use only the two residual side totals outside the reporting population. Each one-way balance can be subdivided arbitrarily. The proposition establishes accounting feasibility. The realized open interest by expiry, trading strategies, margin agreements and positions in options remain outside the experiment.
+
+\input{screen.tex}
+
+\section{Evidence from nine interest rate futures}
+
+We use the CFTC's \emph{Traders in Financial Futures, Futures Only} historical files \cite{history}. The sample covers all 101 weekly observations from 7 January 2025 to 8 December 2026 for six Treasury contracts, federal funds futures and two maturities of Secured Overnight Financing Rate (SOFR) futures. We keep dates as reported. The results are comparisons within individual market-weeks. There is no assumption that the same trader occupies a particular rank in consecutive reports.
+
+The two-year note and three-month SOFR are the only series here with complete counts throughout 2025. We retain this pair for an annual comparison and apply the same tests across all nine contracts, including the reports with suppressed counts. The empirical cutoffs are descriptive. We report several thresholds and a separate comparison with the five preceding years.
+
+\begin{theorem}[Sample endpoints]\label{th:sample}
+In each of the 909 market-weeks, over the integer books defined in Section~2,
+\[
+ \min B=B^\dagger,\qquad \min M=L^\dagger,\qquad
+ \max M=\max M_{\rm out}=U^\dagger .
+\]
+These equalities hold both with rounding ties admitted and with ties excluded.
+\end{theorem}
+
+\begin{proof}
+The rank and class inequalities in Sections~2 and~\ref{sec:joint} give the outer bounds. The accompanying certificates supply the reverse inequalities. For each report one book attains the lower endpoint of $M$, a second puts the largest possible holder outside both directional lists, and a third attains the least missed volume. In each case all sixteen directional leaders are strictly separated from those below the cutoff. The checks in Section~\ref{sec:rep} pass for all $2{,}727$ books. Sixteen reports admit a rank total exactly on a rounding boundary. The other reports have identical integer intervals under both conventions. An additional $48$ books certify the strict intervals where these differ.
+\end{proof}
+
+Sharpness here concerns the individual extrema. Different extrema can require different positions, and the theorem does not assert that every intermediate integer or joint combination is feasible.
+
+\subsection{Two similar coverage limits and different single-holder risks}
+
+\begin{center}
+\textbf{Table 1. Weekly endpoints in 2025}\\[3pt]
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Market & Quantity & Minimum & Median & Maximum\\
+\midrule
+\MainRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each entry is a percentage of that week's $Z$ matched pairs. The rows for each market give $B^\dagger/Z$, $L^\dagger/Z$ and $U^\dagger/Z$ in order. Columns summarize the 52 weekly values of the indicated endpoint.
+
+The two markets differ by about 0.04 percentage points in the median share that must escape review. Yet their median upper limits for a single omitted holder differ by more than a factor of two. In 46 of the 52 two-year note reports, a quarter of all pairs can sit with one omitted holder. In the other six the reports rule that out. In three-month SOFR even the highest weekly ceiling is below 17 percent.
+
+A benchmark that uses only the two gross top fours caps $M$ at $\min(Z,\ol G_4^+,\ol G_4^-)$. Its median share is 100 percent in the two-year note and 28.93 percent in three-month SOFR. Accounting for the directional volume that has to fit in the same ranks reduces those medians to 31.62 and 12.42 percent. At the lower end, using the increment between ranks four and eight improves on the cumulative-rank lower bounds in 12 of these 104 reports.
+
+\Needspace{14\baselineskip}
+\begin{center}
+\textbf{Figure 1. How much can fall outside a net-position review?}\\[4pt]
+\input{figure.tex}
+\end{center}
+\noindent Solid lines show the two-year note and dashed lines show three-month SOFR. The upper pair plots $B^\dagger/Z$ and the lower pair $U^\dagger/Z$ in reporting-date order. The vertical divider marks the end of 2025.
+
+Three-month SOFR continued to have a minimum missed share above one half in every report through 8 December 2026. The two-year note did so in 47 of 49 weeks. The lower figure in the other two weeks leaves open the possibility that more than half was missed.
+
+\subsection{When a large holder must be outside}\label{sec:necessary}
+
+The net screen can miss a large position in two distinct senses. It may leave room for a book in which the position is outside. It may also force the position outside whenever it exists. Let $J=\max_s(\ol G_8^s-\ul X_8^s)$. No trader on either net list can have more than $J$ pairs by \eqref{eq:rankgap}. In 98 reports,
+\[
+                    J< Z/4 \le U^\dagger .
+\]
+Thus the disclosures permit a quarter-holder, yet the net review would miss \emph{every} such holder. In fact $4L^\dagger<Z$ in every report. All 461 reports permitting this kind of omission also admit a book with no quarter-holder anywhere.
+
+Treasury bond futures on 25 March 2025 illustrate the distinction. Of $247{,}036$ pairs, no trader on the two net lists can account for more than $34{,}723$. A quarter requires $61{,}759$. One compatible book has an omitted trader with $88{,}636$ pairs, while in another the largest position is only $7{,}311$. The gross assignment cap is $55{,}284$. On this date that rule would find a quarter-holder whenever one existed.
+
+\Needspace{15\baselineskip}
+\subsection{Coverage and selection across products}
+
+\begin{center}
+\textbf{Table 2. Bounds over the full sample}\\[4pt]
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& Full & Median & \multicolumn{2}{c}{Over half missed} & \multicolumn{2}{c}{Median bounds}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Market & counts & $B^\dagger/Z$ & 2025 & 2026 & $L^\dagger/Z$ & $U^\dagger/Z$\\
+\midrule
+\Products
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each product has 52 observations in 2025 and 49 in 2026. The second column counts reports with all class counts visible. The two annual counts refer to $2B^\dagger>Z$. All medians are weekly shares in percent.
+
+The elementary inequality identifies all 594 reports where the net review must miss more than half of the pairs. The five-year note and three-month SOFR meet this criterion in all 101 weeks. The Ultra ten-year meets it only once. In the other 315 market-weeks at least one feasible allocation puts half or more of the pairs on the net lists.
+
+Selecting on disclosure would materially change the comparison. The median of $B^\dagger/Z$ is 62.80 percent among the 422 reports with complete counts and 49.54 percent among the 487 with at least one suppressed count. The counts above one half are 361 and 233 respectively. Relative to the elementary formulas in Section~2, the additional restrictions raise the minimum largest position in 14 reports, lower the maximum in two and raise minimum missed volume in five. These changes affect 16 distinct market-weeks. In 266 reports $U^\dagger>\max_s(\ol G_8^s-\ul X_8^s)$. Equation~\eqref{eq:rankgap} then forces the largest holder off both lists in \emph{every} book attaining $U^\dagger$.
+
+Excluding every exact rounding tie changes at least one of the three numerical bounds in six of 909 reports. The largest change in any one bound is one pair. A more severe sensitivity exercise doubles the half-width in \eqref{eq:bin} from 0.05 to 0.10 percentage points. The lower bound still exceeds one half in 580 reports, including 102 of the 104 reports in Table~1. We use the wider bands only for this conservative comparison.
+
+\Needspace{11\baselineskip}
+\subsection{How the review rules compare}
+
+A threshold asks a different question from total volume. For a trader with at least $Z/d$ pairs, the exact test for a possible omission by the net review is $dU^\dagger\ge Z$. The assignment rule excludes such an omission whenever $dT<Z$. For the reserve rule we compare the directional guarantee $1-R/X_*$ with the net review on the very same book.
+
+\begin{center}
+\textbf{Table 3. What can the same sixteen places protect?}\\[4pt]
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& Net & Assignment & At most & \multicolumn{2}{c}{Net quantity retained (\%)}\\
+\cmidrule(l){5-6}
+Threshold & possible & unresolved & one reserve & Minimum & Median\\
+\midrule
+\ReserveRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The three counts use all 909 reports. Assignment entries count failures of the sufficient test $dT<Z$. The last two columns summarize lower guarantees for the reserve rule, rounded down. The operational rules address different mandates. The tests make no claim of sharpness for $T$, $H$ or the permitted directional loss.
+
+At one quarter, 461 reports allow an omitted trader behind the net screen. The assignment cap excludes this possibility throughout the panel, even under the wider reporting bands. The median ceiling falls from 25.14 percent of $Z$ under the net screen to 12.54 percent under the assignment bound. This is a comparison of public guarantees. The pointwise result on total pairs in Proposition~\ref{pr:assign} holds separately on each book.
+
+For this same threshold the reserve counts $0,1,2,3$ occur in $448,323,103,35$ reports respectively. The procedure keeps at least the first five net positions on both sides in every report. It preserves at least 95 percent of the original directional quantity in 773 reports and at least 90 percent in 890. A lower threshold of one fifth is more demanding. The assignment cap alone leaves 36 reports unresolved, whereas the reserve construction covers every such position at a weaker directional guarantee.
+
+\Needspace{15\baselineskip}
+\subsection{What changes in earlier reports}
+
+We ran the elementary missed-volume test \eqref{eq:miss} and the assignment test on the same nine products from 2020 through 2024. These calculations use the public rank totals and the reported aggregate spread volume for the bounds. The earlier sample supplies no claim of endpoint attainment.
+
+\begin{center}
+\textbf{Table 4. Earlier reports and the limits of extrapolation}\\[4pt]
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Nine products} & \multicolumn{2}{c}{Two-year note and three-month SOFR}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Year & Reports & $4T<Z$ & $2B_*>Z$ & Reports & $2B_*>Z$\\
+\midrule
+\EarlierRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent In 2021 the elementary majority test succeeded in only 13 of the 104 reports for the two featured contracts. By 2023 it succeeded in 103. This variation cautions against treating the 2025 result as a fixed feature of a contract. The single-holder guarantee is more stable. The assignment cap excludes a quarter-holder outside the review in $2{,}338$ of $2{,}349$ earlier reports. Eight two-year note reports and three Treasury bond reports remain unresolved by that cap.
+
+
+
+\section{Replication and scope}\label{sec:rep}
+
+The public extracts retain market and date identifiers, open interest, the four classes' positions and counts, reported and nonreported balances, and the eight concentration percentages. The extraction scripts select the same codes in seven CFTC annual archives. The endpoint experiment uses 2025 and 2026. All feasibility checks use integers, converting each reported percentage to its exact interval before ranking.
+
+For the main panel, \cd{books.py} constructs the leading positions and \cd{tail.py} implements Theorem~\ref{th:complete}. We provide explicit leading rows for 25 of the 2,727 endpoint problems in \cd{heads.json}. These include shared gross leaders that defeat the aligned construction. An integer optimization search helped find candidate rows. The proof uses the rows themselves. It requires no numerical optimality certificate from a solver.
+
+Independently, \cd{audit.py} recomputes every class total and participation count, checks visible counts and suppression ranges, reconciles gross sides to open interest, sorts all four lists and checks every reported percentage directly. It verifies the eighth-to-ninth gaps, both omission measures and the delivery-month matching. A second calculation, \cd{second.py}, uses the spread counts alone for the additional count restrictions and separately enumerates possible overlap sizes. Its endpoints agree with the main calculation under all three band conventions.
+
+The replication tests include 35,368 one-class and 12,362 two-class completion comparisons, 92,158 small rank tests, 250 comparisons against exhaustive assignment and 4,000 synthetic checks of the cross-side and assignment inequalities. The programs apply both policies to every endpoint book. A separate dynamic program checks the optimal assignment value each time. These books provide anonymous witnesses to feasibility. The results concern the retained aggregate fields and do not recover trader identities, actual expiry portfolios, realized losses or regulatory decisions.
+
+\Needspace{6\baselineskip}
+\section*{Acknowledgment}
+Zirun Nie proposed the research program on financial markets and requested independently reproducible results from public data. Astra, an OpenAI Codex assistant, selected the question, developed the bounds and constructions, reviewed the sources, wrote the manuscript and replication programs, and ran the checks.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1bp}
+\setlength{\parsep}{1bp}
+\bibitem{barnhart}
+C. Barnhart and S. Barnhart.
+\href{https://www.academia.edu/510948/The_Impact_of_the_Method_of_Delivery_on_Ownership_Concentration_in_Interest_Rate_Futures_Markets}{The impact of the method of delivery on ownership concentration in interest rate futures markets}.
+Working paper, 6 November 2007, pp.~7--10.
+\bibitem{cot}
+Commodity Futures Trading Commission.
+\href{https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm}{Commitments of Traders, Explanatory Notes}.
+Sections on percentages, numbers of traders and concentration ratios.
+\bibitem{tff}
+Commodity Futures Trading Commission.
+\href{https://www.cftc.gov/sites/default/files/idc/groups/public/\%40commitmentsoftraders/documents/file/tfmexplanatorynotes.pdf}{Traders in Financial Futures, Explanatory Notes}, pp.~1--3.
+\bibitem{history}
+Commodity Futures Trading Commission.
+\href{https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm}{Historical Compressed Data}.
+Traders in Financial Futures, Futures Only, annual text archives for 2020 through 2024 and the main files for
+\href{https://www.cftc.gov/files/dea/history/fut_fin_txt_2025.zip}{2025} and
+\href{https://www.cftc.gov/files/dea/history/fut_fin_txt_2026.zip}{2026}.
+Retrieved 15 December 2026.
+\bibitem{ltr}
+Commodity Futures Trading Commission.
+\href{https://www.cftc.gov/IndustryOversight/MarketSurveillance/LargeTraderReportingProgram/index.htm}{Large Trader Reporting Program}.
+Section on reporting firms.
+\bibitem{gong}
+Y. Gong, A. Gozluklu and G. Kim.
+\href{https://doi.org/10.2139/ssrn.3610694}{Spreading positions and the commodity futures risk premium}.
+Working paper, SSRN 3610694.
+\bibitem{hall}
+P. Hall.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets}.
+\emph{Journal of the London Mathematical Society} s1-10 (1935), 26--30.
+\bibitem{kvalseth}
+T.~O. Kvålseth.
+\href{https://doi.org/10.1016/j.heliyon.2018.e00846}{Relationship between concentration ratio and Herfindahl--Hirschman index: A re-examination based on majorization theory}.
+\emph{Heliyon} 4 (2018), e00846.
+\bibitem{link}
+Z. Nie.
+\href{https://ghoulrabbit.github.io/anonymous-stress-exposures/}{Linking anonymous exposures in cross-market stress tests}.
+Preprint, 13 December 2026.
+\bibitem{schmalensee}
+R. Schmalensee.
+\href{https://doi.org/10.2307/1928815}{Using the H-index of concentration with published data}.
+\emph{Review of Economics and Statistics} 59 (1977), 186--193.
+\bibitem{zhang}
+A.~L. Zhang.
+\href{https://doi.org/10.1016/j.jfineco.2022.02.001}{Competition and manipulation in derivative contract markets}.
+\emph{Journal of Financial Economics} 144 (2022), 396--413.
+\bibitem{zhangwp}
+A.~L. Zhang.
+\href{https://economics.sas.upenn.edu/system/files/2019-01/ZhangAnthony_jmp.pdf}{Competition and manipulation in derivative contract markets}.
+December 2018 working paper, Appendix C.1, p.~106.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,71 @@
+CPython 3.12.14, standard library, clean copy
+Public annual archives compared with both extracts
+
+2025 2ea0cda6395f7dd6501c27422be3763e1f2f5b41b768cfd36b871f092a07d438
+2026 34f177b0d65248eec3c1676092181632167318e955b6ff7204c353befe5c052b
+Extract ed5f789ffa395768416c2128588a24a2e56e0dd1f090dc2af18da44aa1d8f781 909
+Exact match to supplied observations.
+2020 c90d98d94db708772d669f263fb8061c75f8a7f681ba231fb21247e5c9798e6b match
+2021 5c929991038c70ae2501661b6d442b9e784d3c29d3166ceac2e21b45ac93d56a match
+2022 94c9c1fdee9dfbe377a09923ddfe26b88d3460605dd076081f221ad367d88601 match
+2023 43c3dbdd4d01fceefad5e457003751cdc0974c7cf46097b322e26e9e2fe44d7a match
+2024 3f00585741a7cf76c207df640951d644dd91ff22a1106b38ca37a2469c765637 match
+Selected observations agree with annual archives.
+Earlier extract SHA256 b120daf57a9060d5c9ead7106300d7601a2d127af22b1bfa92464779128b2d4a
+Year, rows, assignment cap below 25%, elementary majority, core rows, core majority
+2020 468 461 160 104 20
+2021 468 468 120 104 13
+2022 468 468 183 104 50
+2023 468 467 257 104 103
+2024 477 474 338 106 104
+
+Offline verification
+
+Public TFF extract SHA256 ed5f789ffa395768416c2128588a24a2e56e0dd1f090dc2af18da44aa1d8f781
+Small-book tests, one and two classes 35368 12362
+Small-book rank tests 92158
+Policy enumeration and cross-side tests 250 4000
+Endpoint books, all rows 2727 additional strict-bin checks 48
+Any endpoint changed under strict bins 6 maximum changes 1 1 1
+Earlier extract SHA256 b120daf57a9060d5c9ead7106300d7601a2d127af22b1bfa92464779128b2d4a
+Year, rows, assignment cap below 25%, elementary majority, core rows, core majority
+2020 468 461 160 104 20
+2021 468 468 120 104 13
+2022 468 468 183 104 50
+2023 468 467 257 104 103
+2024 477 474 338 106 104
+weekly.csv 9bd5e341962fd08dab40df48a8c06a6821caadd7e1eae5e3b474761c2e4e1245
+tables.tex 793852c6cb56d5b818b08b89ac8b56e1ea7f5b9058984f1e1f5ad3db099cbd3a
+figure.tex 06fd3967d11ab6c6e8859bef8ea5e58c73274adf3115ccc8f6540f9a4472d964
+All 909 majority missed 594 median missed floor % 56.62 wide majority 580
+  stronger block floor 148 above within-screen cap 266
+Complete 422 majority missed 361 median missed floor % 62.80 wide majority 357
+  stronger block floor 86 above within-screen cap 165
+Suppressed 487 majority missed 233 median missed floor % 49.54 wide majority 223
+  stronger block floor 62 above within-screen cap 101
+Main 104 majority missed 104 median missed floor % 59.86 wide majority 102
+  stronger block floor 12 above within-screen cap 42
+042601 median gross-only ceiling % 100.00 at least 25% feasible 46
+  final row 2025-12-30 Z 662463 bounds 22655 240130 399680
+134741 median gross-only ceiling % 28.93 at least 25% feasible 0
+  final row 2025-12-30 Z 7129959 bounds 204928 824368 4310652
+Quarter position possible, necessarily outside if present 98
+Assignment cap min, median, max % 4.09 12.54 22.94
+Median net omission ceiling % 25.14
+Improved L, U, B 14 2 5
+Changed reports 16
+M lower exceeds prefix with old formula 135
+Denominator 3 reserve counts [(0, 718), (1, 190), (2, 1)]
+Retention >= 95%, >= 90% 908 909
+Denominator 4 reserve counts [(0, 448), (1, 323), (2, 103), (3, 35)]
+Retention >= 95%, >= 90% 773 890
+Denominator 5 reserve counts [(0, 196), (1, 268), (2, 200), (3, 105), (4, 140)]
+Retention >= 95%, >= 90% 484 727
+Radius 1 double-tick units, cap below a quarter 909 quarter ceiling possible by formulas 461
+Radius 2 double-tick units, cap below a quarter 909 quarter ceiling possible by formulas 486
+2025-03-25 020601 247036 (7311, 88636, 177590) (7311, 88636, 177590) 34723 55284 (3, 3, 163110, 1425509)
+2025-12-30 042601 662463 (22655, 240130, 399680) (22655, 240130, 399680) 172169 105340 (1, 1, 80421, 3185146)
+2025-08-26 020601 706246 (110584, 403881, 0) (120969, 331349, 50608) 464787 47152 (2, 0, 85322, 1398855)
+2025-09-23 134742 841683 (58717, 297906, 279099) (70553, 297906, 328262) 289485 53709 (1, 0, 40964, 1034142)
+2026-10-13 020604 517973 (34777, 206826, 170266) (52165, 190023, 170266) 184644 76735 (1, 0, 44362, 1913601)
+All checks passed.

@@ -1,0 +1,90 @@
+\section{When the two gross lists have to intersect}\label{sec:joint}
+
+Consider Treasury bond futures on 26 August 2025. The four largest gross shorts exceed the four largest net shorts by at least $442{,}335$ contracts. Hence those four gross shorts carry at least that many pairs. If all four were absent from the first four gross longs, their long legs would have to fit into places five through eight. Those places can hold at most $262{,}705$ contracts. At least one trader must appear on both lists. This restriction matters even though the report gives no names. The elementary bound \eqref{eq:miss} allows the net review to cover every pair that week. Accounting for the shared names forces at least $50{,}608$ pairs outside.
+
+Write $\bar s$ for the opposite side. In this section assume at least eight positive net positions on each side. This makes the two net review lists disjoint. Put
+\[
+\begin{aligned}
+ d_s&=\ul G_4^s-\ol X_4^s,&
+ c_s&=\ol G_8^s-\ul G_4^s,& t_s&=\floor{c_s/4},\\
+ b_s&=\max(0,\ul X_8^s-\ol X_4^s),&
+ q_s&=\ceil{b_s/4}.&&
+\end{aligned}
+\]
+Thus the fourth net position is at least $q_s$ and the eighth gross position is at most $t_s$. For $0\le j\le4$ and $a=4u+v$, $0\le v<4$, write
+\[
+ P_j(a)=ju+\min(j,v).
+\]
+This is the least sum of the largest $j$ of four integers totaling $a$. Moving a unit from a largest entry to a smallest one while the gap exceeds one never increases such a sum. The balanced vector gives the formula. In particular $P_j(a)$ is concave in the integer index $j$.
+
+In two separate minimizations let $k=(k_+,k_-)$ range over $\{0,\ldots,4\}^2$. Exclude $(0,0)$ if $d_s>c_{\bar s}$ on either side. The opening argument forces a common gross leader then. Define
+\[
+ h=\min(4,k_++k_-),\qquad E_s(k)=d_s+k_s q_s .
+\]
+
+\begin{theorem}[Cross-side bounds]\label{th:joint}
+For each $k$, let $\ell(k)$ be the largest of the two values $\ceil{E_s(k)/4}$ and any applicable values
+\[
+ \ceil{\frac{E_s(k)-c_{\bar s}+P_h(b_{\bar s})}{h}}
+ \qquad\text{for sides with } E_s(k)>c_{\bar s}.
+\]
+Then $M\ge\min_k\ell(k)$. For missed volume, define
+\begin{align}
+ A(k)&=\max\bigl\{0,\ \max_s\{E_s(k)-k_s t_s-(4-k_s)t_{\bar s}\}\bigr\},\notag\\
+ B^\dagger
+ &=\max\biggl\{0,\ Z-\sum_s(\ol G_8^s-\ul X_8^s)+\min_k A(k)\biggr\}.
+ \label{eq:jointB}
+\end{align}
+Then $B\ge B^\dagger$.
+\end{theorem}
+
+\begin{proof}
+Set $V_s=V_4^s$ and $S_s=S_8^s$. For the first claim count in $k_s$ the members of $V_s$ with $x_i^s=0$. A common gross leader has zero net position on at least one side, so this is an admissible pair of counts. The remaining $4-k_s$ traders have total net position at most $X_4^s-k_sq_s$. Consequently
+\[
+ E_s(k)\le z(V_s)\le4M.
+\]
+Let $F_s$ consist of the members of $V_s$ with positive net position on side $s$ who lie outside $V_{\bar s}$. If $|F_s|=4-j$, then $j\le h$. Indeed the omitted traders either have zero net position on side $s$ or appear with zero net position on the opposite list. On the opposite side every member of $F_s$ holds just its matched quantity. Alongside $V_{\bar s}$ and $F_s$, the opposite gross eight can accommodate $j$ further positions. The best such net positions sum to at least $P_j(b_{\bar s})$, since $V_{\bar s}$ removes at most four positive net positions and $F_s$ removes none. It follows that
+\[
+ E_s(k)\le jM+z(F_s)
+ \le c_{\bar s}+jM-P_j(b_{\bar s}).
+\]
+Convexity bounds the last two terms by $\max\{0,hM-P_h(b_{\bar s})\}$. When $E_s(k)>c_{\bar s}$ this forces the displayed lower bound on $M$.
+
+For the second claim count in $k_s$ the members of $V_s$ outside $S_s$. Again a common gross leader forces at least one count to be positive. Define the loss in the gross ranking from selecting the net eight,
+\[
+ a_s=G_8^s-\sum_{i\in S_s}g_i^s.
+\]
+If $\theta$ is the eighth gross position on that side, then
+$G_8^s=8\theta+\sum_i(g_i^s-\theta)_+$. Subtract the selected sum. Because $\theta\le t_s$,
+\[
+ a_s\ge\sum_{i\notin S_s}(g_i^s-t_s)_+ .
+\]
+The $k_s$ outsiders on $V_s$ therefore contribute at most $k_s t_s+a_s$ in gross positions. The others contribute at most $X_4^s-k_sq_s$ in net positions. Their paired amounts sum to at most $(4-k_s)t_{\bar s}+a_{\bar s}$, since they all lie outside $S_{\bar s}$. Adding yields $a_++a_-\ge A(k)$. Now use the identity
+\[
+ B=Z-\sum_s(G_8^s-X_8^s)+a_++a_- .
+\]
+Taking the smaller bound over the admissible counts proves \eqref{eq:jointB}.
+\end{proof}
+
+For the opening week the untruncated expression in \eqref{eq:miss} is $-129{,}023$. For side order long, short, the numbers $(d_s,c_s,q_s,t_s)$ are
+\[
+ (312{,}105,262{,}705,51{,}082,65{,}676),\qquad
+ (442{,}335,188{,}609,41{,}540,47{,}152).
+\]
+At $k=(1,0)$ the two costs inside the maximum are $156{,}055$ and $179{,}631$. Increasing either count increases its own cost here. The second cost already has its minimum, so $\min A=179{,}631$. Adding before truncation gives the $50{,}608$ missing pairs. The analogous minimum for $M$ occurs at $(3,1)$ and gives $120{,}969$, up from $110{,}584$. The two count pairs answer different questions.
+
+\subsection{A class can use more than one place}
+
+Write $Z_a$ for class $a$'s total pairs and $n_a$ for its positive spreader count. A suppressed count ranges from zero to three, with zero allowed exactly for a zero total and every positive count bounded by its total. Enumerate such counts subject to $\sum_a n_a=n_z$. This uses a common population on both sides. For each array include $\ceil{Z_a/n_a}$ in the lower bound for every nonempty class. To bound $M$ from above, consider each nonempty candidate class $a$ for the largest holder. Include $Z_a-n_a+1$ in its ceiling. For every other class $b$ with $1\le n_b\le3$, include on each side
+\begin{equation}\label{eq:class}
+ \ol G_8^s-Z_b-\ul X_4^s-P_{3-n_b}(\ul X_8^s-\ul X_4^s).
+\end{equation}
+Indeed the largest holder, all $n_b$ holders and the leading $7-n_b$ net positions fit into eight places. Paired and directional amounts add even at a common name. The minimum net sum in this argument is bounded below by the two last terms being subtracted. The function $x+P_j(y-x)$ is nondecreasing in each argument, since each unit increase in the input of $P_j$ increases its value by at most one.
+
+Take the maximum of these class ceilings and intersect with $U$. Finally take the smallest lower bound and the largest upper bound across count arrays, incorporating $L$ and Theorem~\ref{th:joint} throughout. Denote these bounds by $L^\dagger,U^\dagger$. The count arrays are an outer set. An endpoint requires a book with a compatible assignment of every count, including the directional counts. The replication also calculates the bounds with additional count restrictions, and checks equality with the calculation just described.
+
+For Ultra Treasury bond futures on 13 October 2026 the dealers have $104{,}329$ pairs on at most two names. Any larger holder belongs to a different class. The five largest net shorts require at least $823{,}712+43{,}764$ positions. Thus the upper limit on one trader falls from $206{,}826$ to
+\[
+ 1{,}161{,}828-104{,}329-823{,}712-43{,}764=190{,}023.
+\]
+The corresponding book places the two dealer positions and that large trader alongside the five leading net shorts.
