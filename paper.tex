@@ -1,17 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,needspace,booktabs,tikz}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -24,14 +18,19 @@
 \newcommand{\cd}[1]{\textit{#1}}
 \hypersetup{pdftitle={What net positions miss in interest rate futures},pdfauthor={Zirun Nie}}
 \input{tables.tex}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries What net positions miss\\in interest rate futures\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-15 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries What net positions miss in interest rate futures\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 15 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 A review of the eight largest net longs and eight largest net shorts can miss a single trader carrying at least a quarter of all reported calendar pairs in 461 of 909 US interest rate futures reports. The other 448 reports rule it out. We derive sharp bounds by tracking how a matched position occupies places in both gross rankings. In some reports the published totals force the lists to intersect. Integer books attain all three endpoints in every market-week, including the 487 reports with suppressed counts. At the same sixteen-place budget, assigning distinct names to maximize gross exposures covers at least as many pairs on every book and rules out a missed quarter-holder throughout the sample. A reserve rule also catches every such holder while retaining at least 88.55 percent of the original directional quantity.
 

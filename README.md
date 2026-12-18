@@ -44,4 +44,4 @@ Zirun Nie proposed the financial research program and requested reproducible evi
 }
 ```
 
-PDF SHA-256 `699b26a389f23781f8cbe97267000faff286f19b85ea4582d9d3c6d04e0d0d55`
+PDF SHA-256 `519419697cc2091bb0cfcb34fb1dabe7e171cca7e18a952380329b7d5d8c053a`
